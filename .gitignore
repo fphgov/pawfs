@@ -82,6 +82,9 @@ target/
 # Jupyter Notebook
 .ipynb_checkpoints
 
+# Marimo Notebook session snapshots
+__marimo__/
+
 # IPython
 profile_default/
 ipython_config.py

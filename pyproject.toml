@@ -3,23 +3,23 @@ name = "pawfs"
 version = "0.1.0"
 description = "Utility for accessing files on sharepoint / other places from our pipelines."
 readme = "README.md"
-requires-python = ">=3.10,<=3.14"
+requires-python = ">=3.14,<3.15"
 authors = [
   { name = "partvishegy", email = "venczeli.jozsef@budapest.hu" }
 ]
 
 dependencies = [
-  "azure-identity>=1.15.0,<2.0.0",
-  "azure-core>=1.29.5,<2.0.0",
-  "python-dotenv>=1.0.0,<2.0.0",
-  "msal>=1.24.1,<2.0.0",
-  "msal-extensions>=1.0.0,<2.0.0",
-  "pyjwt>=2.8.0,<3.0.0",
-  "requests>=2.31.0,<3.0.0",
-  "portalocker>=2.8.2,<3.0.0",
-  "pandas>=2.3.0,<3.0.0",
-  "openpyxl>=3.1.5,<4.0.0",
-  "python-json-logger>=3.3.0,<4.0.0",
+  "requests>=2.34.2",
+  "azure-identity>=1.27.0",
+  "azure-core>=1.41.0",
+  "python-dotenv>=1.2.4",
+  "msal>=1.39.0",
+  "msal-extensions>=1.3.1",
+  "pyjwt>=2.15.1",
+  "portalocker>=4.4.2",
+  "pandas>=3.1.2",
+  "openpyxl>=3.1.5",
+  "python-json-logger>=4.2.0",
 ]
 
 [build-system]
@@ -31,4 +31,7 @@ dev = [
     "mkdocs>=1.6.1",
     "mkdocstrings-python>=2.0.9",
     "pre-commit>=4.6.2",
+]
+notebooks = [
+    "marimo>=0.25.2",
 ]
