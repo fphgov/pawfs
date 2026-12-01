@@ -25,6 +25,10 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
+logs/
+response*
+data/
+
 
 # PyInstaller
 #  Usually these files are written by a python script from a template
@@ -77,6 +81,9 @@ target/
 
 # Jupyter Notebook
 .ipynb_checkpoints
+
+# Marimo Notebook session snapshots
+__marimo__/
 
 # IPython
 profile_default/
