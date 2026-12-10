@@ -45,6 +45,31 @@ folder_service = SharePointFolder(
 ---
 # Metódusok
 
+* <u>get_folder_by_path()</u>
+```python
+def get_folder_by_path(self, folder_path: str) -> Folder:
+```
+A folder SharePoint elérését megadva visszakapjuk a nevét és az id-ját.
+
+<u>Paraméterek:</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`folder_path`|`str`|SharePoint elérése a foldernek.|
+
+<u>Visszatérési érték:</u><br>
+`Folder`: A mappa neve és id-ja.
+
+<u>Használt végpont root esetén</u>
+```http
+POST /drives/{self.drive_id}/root
+```
+<u>Használt végpont nem root esetén</u>
+```http
+POST /drives/{self.drive_id}/root:/{folder_path}
+```
+
+---
 * <u>create_folder()</u>
 ```python
 def create_folder(

@@ -63,9 +63,30 @@ sharepoint_file = SharePointFile(
 ```
 ---
 # Metódusok
-* <u>copy_file()</u>
+* <u>get_file_by_path()</u>
 ```python
-def copy_file(self, file_id: str, destination_folder_id: str) -> dict
+def get_file_by_path(self, file_path: str) -> File:
+```
+SharePoint path alapján visszaadja a file nevét és id-ját.
+
+<u>Paraméterek</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`file_path`|`str`|SharePoint file elérés.|
+
+
+<u>Visszatérési érték:</u><br>
+`File`: a file neve és id-ját kapjuk vissza.
+
+<u>Használt végpont:</u>
+```http
+GET /drives/{drive_id}/root:/{file_path}
+```
+---
+* <u>copy_file_by_id()</u>
+```python
+def copy_file_by_id(self, file_id: str, destination_folder_id: str) -> dict
 ```
 Átmásol egy fájlt ugyanazon meghajtó másik mappájába. A célfájl megtartja az eredeti nevét.
 
@@ -84,9 +105,30 @@ def copy_file(self, file_id: str, destination_folder_id: str) -> dict
 POST /drives/{drive_id}/items/{file_id}/copy
 ```
 ---
-* <u>download_file_to_memory()</u>
+* <u>copy_file_by_path()</u>
 ```python
-def download_file_to_memory(self, file_id: str) -> Any
+def copy_file_by_path(self, file_path: str, destination_folder_path: str) -> dict:
+```
+Átmásol egy fájlt ugyanazon meghajtó másik mappájába. A célfájl megtartja az eredeti nevét.
+
+<u>Paraméterek</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`file_path`|`str`|SharePoint file elérés.|
+|`destination_folder_path`|`str`|A célmappa SharePoint folder elérése.|
+
+<u>Visszatérési érték:</u><br>
+`dict`: A Microsoft Graph API másolási műveletre adott JSON-válasza.
+
+<u>Használt végpont:</u>
+```http
+POST /drives/{drive_id}/items/{file_id}/copy
+```
+---
+* <u>download_file_to_memory_by_id()</u>
+```python
+def download_file_to_memory_by_id(self, file_id: str) -> Any
 ```
 Letölti egy fájl tartalmát a memóriába anélkül, hogy azt a helyi fájlrendszerbe mentené.
 
@@ -108,9 +150,29 @@ GET /drives/{drive_id}/items/{file_id}/content
 contents = sharepoint_file.download_file_to_memory(file_id="file-id")
 ```
 ---
-* <u>download_file_to_local()</u>
+* <u>download_file_to_memory_by_path()</u>
 ```python
-def download_file_to_local(self, file_id: str, destination_path: str) -> str
+def download_file_to_memory_by_path(self, file_path: str) -> Any
+```
+Letölti egy fájl tartalmát a memóriába anélkül, hogy azt a helyi fájlrendszerbe mentené. A file SharePoint elérését kell megadni.
+
+<u>Paraméterek</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`file_path`|`str`|SharePoint file elérés.|
+
+<u>Visszatérési érték:</u><br>
+`Any`: A letöltött fájl nyers bináris tartalma. 
+
+<u>Használt végpont:</u>
+```http
+GET /drives/{drive_id}/root:/{file_path}:/content
+```
+---
+* <u>download_file_to_local_by_id()</u>
+```python
+def download_file_to_local_by_id(self, file_id: str, destination_path: str) -> str
 ```
 Letölt egy fájlt a SharePoint-meghajtóról, majd bináris módban elmenti a megadott helyi elérési útra.
 
@@ -132,9 +194,28 @@ local_path = sharepoint_file.download_file_to_local(
 )
 ```
 ---
-* <u>move_file()</u>
+* <u>download_file_to_local_by_path()</u>
 ```python
-def move_file(self, file_id: str, destination_folder_id: str) -> dict
+def download_file_to_local_by_path(
+    self, file_path: str, destination_path: str
+) -> str:
+```
+Letölt egy fájlt a SharePoint-meghajtóról, majd bináris módban elmenti a megadott helyi elérési útra.
+
+<u>Paraméterek</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`file_path`|`str`|SharePoint file elérés.|
+|`destination_path`|`str`|A létrehozandó helyi fájl elérési útja.|
+
+<u>Visszatérési érték:</u><br>
+`str`: A mentett helyi fájl elérési útja.
+
+---
+* <u>move_file_by_id()</u>
+```python
+def move_file_by_id(self, file_id: str, destination_folder_id: str) -> dict
 ```
 Áthelyez egy fájlt ugyanazon meghajtó másik mappájába.
 
@@ -153,9 +234,30 @@ def move_file(self, file_id: str, destination_folder_id: str) -> dict
 PATCH /drives/{drive_id}/items/{file_id}
 ```
 ---
-* <u>read_table_from_sharepoint()</u>
+* <u>move_file_by_path()</u>
 ```python
-def read_table_from_sharepoint(
+def move_file_by_path(self, file_path: str, destination_folder_path: str) -> dict
+```
+Áthelyez egy fájlt ugyanazon meghajtó másik mappájába.
+
+<u>Paraméterek</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`file_path`|`str`|SharePoint file elérés.|
+|`destination_folder_path`|`str`|A célmappa elérése.|
+
+<u>Visszatérési érték:</u><br>
+`dict`: Az áthelyezett fájlt leíró Microsoft Graph JSON-válasz.
+
+<u>Használt végpont:</u>
+```http
+PATCH /drives/{self.drive_id}/root:/{file_path}:
+```
+---
+* <u>read_table_from_sharepoint_by_id()</u>
+```python
+def read_table_from_sharepoint_by_id(
     self,
     file_id: str,
     file_type: str,
@@ -183,17 +285,46 @@ Támogatott formátumok: `xlsx` és `csv`
 
 <u>Példák</u>
 ```python
-sheets = sharepoint_file.read_table_from_sharepoint(
+sheets = sharepoint_file.read_table_from_sharepoint_by_id(
     file_id="excel-file-id",
     file_type="xlsx"
 )
 ```
 ```python
-df = sharepoint_file.read_table_from_sharepoint(
+df = sharepoint_file.read_table_from_sharepoint_by_id(
     file_id="csv-file-id",
     file_type="csv"
 )
 ```
+---
+* <u>read_table_from_sharepoint_by_path()</u>
+```python
+def read_table_from_sharepoint_by_path(
+    self,
+    file_path: str,
+    file_type: str,
+    **kwargs,
+) -> Any
+```
+Beolvassa egy SharePointon tárolt Excel- vagy CSV-fájl tartalmát közvetlenül a memóriából.
+
+Támogatott formátumok: `xlsx` és `csv`
+
+<u>Paraméterek</u>
+
+|Név|Típus|Leírás|
+|---|-----|------|
+|`file_path`|`str`|A beolvasandó fájl SharePoint elérése.|
+|`file_type`|`str`|A fájl típusa: `"xlsx"` vagy `"csv"`.|
+|`**kwargs`|`Any`|További argumentumok a `pandas.read_excel()` vagy a `pandas.read_csv()` számára.|
+
+<u>Visszatérési érték:</u><br>
+- Excel esetén általában `dict[str, pd.DataFrame]`<br>
+- CSV esetén `pd.DataFrame`<br>
+
+<u>Kivételek:</u><br>
+`ValueError`: Ha a `file_type` nem `xlsx` vagy `csv`.
+
 ---
 * <u>upload_file_content()</u>
 ```python
